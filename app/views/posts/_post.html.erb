@@ -1,0 +1,26 @@
+<div id="<%= dom_id post %>" class="text-center post-container col-6" style="margin: auto;">
+  
+  <% post.images.each do |image| %>
+    <%= image_tag(image, style: "max-width: 50%; height: auto; object-fit: contain;") %>
+  <% end %>
+  
+  <p>
+    <%= link_to post.user.email, post.user, style:"text-decoration: none; color: #333;" %>
+  </p>
+  
+  <p>
+    <%= post.title %>
+  </p>
+  
+  <% if user_signed_in? %> 
+    <% like = current_user.likes.find_by(post: post) %>
+    <% if like.nil? %>
+      <%= button_to "Like", likes_path, params: { like: { post_id: post.id }}, method: :post %>
+    <% else %>
+      <%= button_to "Unlike", like_path(like), method: :delete %>
+    <% end %>
+  <% end %>
+  
+  <p><%= post.likes.count %> Likes</p>
+  
+</div>
